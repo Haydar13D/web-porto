@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <radialGradient id="bgGlow" cx="60%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#06080d" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="1" stroke-opacity="0.5"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="#06080d"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect width="1200" height="675" fill="url(#bgGlow)"/>
+
+  <!-- Connections -->
+  <path d="M 400 260 L 490 260" stroke="#8b5cf6" stroke-width="2.5"/>
+  <path d="M 400 415 L 490 415" stroke="#22d3ee" stroke-width="2.5" stroke-dasharray="6 6"/>
+
+  <!-- Left: Dual-DB Router -->
+  <rect x="80" y="160" width="320" height="355" rx="22" fill="#0b1120" stroke="#8b5cf6" stroke-opacity="0.7" stroke-width="2"/>
+  <text x="240" y="204" text-anchor="middle" fill="#c4b5fd" font-family="monospace" font-size="14" font-weight="700">DJANGO DUAL-DB ROUTER</text>
+
+  <rect x="110" y="226" width="260" height="90" rx="14" fill="#06080d" stroke="#8b5cf6" stroke-opacity="0.6"/>
+  <text x="240" y="264" text-anchor="middle" fill="#f1f5f9" font-family="sans-serif" font-size="16" font-weight="700">Koha ILS (MySQL)</text>
+  <text x="240" y="290" text-anchor="middle" fill="#a78bfa" font-family="monospace" font-size="12">READ-ONLY ISOLATION</text>
+
+  <rect x="110" y="340" width="260" height="90" rx="14" fill="#06080d" stroke="#22d3ee" stroke-opacity="0.6"/>
+  <text x="240" y="378" text-anchor="middle" fill="#f1f5f9" font-family="sans-serif" font-size="16" font-weight="700">App Gamification DB</text>
+  <text x="240" y="404" text-anchor="middle" fill="#67e8f9" font-family="monospace" font-size="12">XP · Badges · Ranks</text>
+
+  <text x="240" y="476" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="12">Zero Production ILS Write Risk</text>
+
+  <!-- Right: Gamification Dashboard -->
+  <rect x="490" y="140" width="630" height="395" rx="24" fill="#0f172a" stroke="#1e293b" stroke-width="2"/>
+  <text x="530" y="188" fill="#f1f5f9" font-family="sans-serif" font-size="20" font-weight="700">LibraryRank Leaderboard &amp; Exports</text>
+
+  <!-- Rank Rows -->
+  <rect x="530" y="218" width="550" height="62" rx="12" fill="#06080d" stroke="#8b5cf6" stroke-opacity="0.6"/>
+  <text x="560" y="255" fill="#c4b5fd" font-family="monospace" font-size="16" font-weight="700">#01</text>
+  <rect x="615" y="242" width="280" height="14" rx="7" fill="#1e293b"/>
+  <rect x="615" y="242" width="245" height="14" rx="7" fill="#8b5cf6"/>
+  <text x="1045" y="255" text-anchor="end" fill="#e2e8f0" font-family="monospace" font-size="14">4,820 XP</text>
+
+  <rect x="530" y="296" width="550" height="62" rx="12" fill="#06080d" stroke="#1e293b"/>
+  <text x="560" y="333" fill="#67e8f9" font-family="monospace" font-size="16" font-weight="700">#02</text>
+  <rect x="615" y="320" width="280" height="14" rx="7" fill="#1e293b"/>
+  <rect x="615" y="320" width="195" height="14" rx="7" fill="#06b6d4"/>
+  <text x="1045" y="333" text-anchor="end" fill="#e2e8f0" font-family="monospace" font-size="14">3,640 XP</text>
+
+  <!-- Bottom Export Chips -->
+  <rect x="530" y="388" width="170" height="54" rx="12" fill="#06080d" stroke="#10b981" stroke-opacity="0.5"/>
+  <text x="615" y="421" text-anchor="middle" fill="#6ee7b7" font-family="monospace" font-size="14" font-weight="700">XLSX EXPORT</text>
+
+  <rect x="720" y="388" width="170" height="54" rx="12" fill="#06080d" stroke="#8b5cf6" stroke-opacity="0.5"/>
+  <text x="805" y="421" text-anchor="middle" fill="#c4b5fd" font-family="monospace" font-size="14" font-weight="700">PDF REPORT</text>
+
+  <rect x="910" y="388" width="170" height="54" rx="12" fill="#06080d" stroke="#22d3ee" stroke-opacity="0.5"/>
+  <text x="995" y="421" text-anchor="middle" fill="#67e8f9" font-family="monospace" font-size="14" font-weight="700">IG STORY</text>
+</svg>
