@@ -69,8 +69,8 @@ export const PROFILE = {
     id: "AI Infrastructure & Platform Engineer",
   },
   tagline: {
-    en: "Building production RAG systems, resilient on-prem LLM infrastructure, and scalable cloud-edge applications.",
-    id: "Membangun sistem RAG produksi, infrastruktur LLM on-prem yang tangguh, dan aplikasi cloud-edge yang skalabel.",
+    en: "Production RAG systems, on-prem LLM infrastructure, and cloud-edge platforms",
+    id: "Sistem RAG produksi, infrastruktur LLM on-prem, dan platform cloud-edge",
   },
   availability: {
     en: "Open for Full-Time & Remote Roles (UTC+7)",
@@ -372,7 +372,7 @@ export const PROJECTS: ProjectItem[] = [
       { label: { en: "Model", id: "Model" }, value: "BigQuery ML" },
     ],
     stack: ["GCP Pub/Sub", "BigQuery ML", "SQL", "Python", "Streaming"],
-    imageUrl: "/projects/fintech-fraud-detection.svg",
+    imageUrl: "/projects/fintech-fraud-detection.png",
   },
   {
     id: "eye-trac",
@@ -704,8 +704,8 @@ export const UI_COPY = {
       id: "Topologi Sistem & Proyek",
     },
     subtitle: {
-      en: "Click any pillar or project node to inspect its architecture, metrics, and tech stack — or switch to List View.",
-      id: "Klik node pilar atau proyek mana saja untuk melihat arsitektur, metrik, dan tech stack — atau ganti ke Tampilan Daftar.",
+      en: "Select a pillar or project node to inspect its architecture, metrics, and stack",
+      id: "Pilih node pilar atau proyek untuk melihat arsitektur, metrik, dan tech stack",
     },
     mapView: { en: "Map View", id: "Tampilan Peta" },
     listView: { en: "List View", id: "Tampilan Daftar" },
@@ -742,11 +742,11 @@ export const UI_COPY = {
       id: "Terbuka untuk Posisi Engineering Full-Time & Remote",
     },
     subtitle: {
-      en: "Looking for an engineer who can ship production AI systems and own the Linux, Docker, and cloud infrastructure underneath.",
-      id: "Mencari engineer yang mampu merilis sistem AI produksi sekaligus mengelola infrastruktur Linux, Docker, dan cloud di baliknya.",
+      en: "Ship production AI systems and own the Linux, Docker, and cloud infrastructure underneath",
+      id: "Merilis sistem AI produksi sekaligus mengelola infrastruktur Linux, Docker, dan cloud di baliknya",
     },
-    copyEmail: { en: "Copy Email", id: "Salin Email" },
-    copied: { en: "Email Copied!", id: "Email Disalin!" },
-    downloadCv: { en: "Download CV (PDF)", id: "Unduh CV (PDF)" },
+    copyEmail: { en: "Copy email", id: "Salin email" },
+    copied: { en: "Email copied", id: "Email disalin" },
+    downloadCv: { en: "Download CV", id: "Unduh CV" },
   },
 };

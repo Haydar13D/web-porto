@@ -1,0 +1,82 @@
+name: AI Service CI/CD — Lint, Test, Build & Push to GHCR
+
+on:
+  push:
+    branches: ["main", "dev"]
+    paths:
+      - "ai-service/**"
+      - ".github/workflows/ai-ci-cd.yml"
+  pull_request:
+    branches: ["main"]
+    paths:
+      - "ai-service/**"
+      - ".github/workflows/ai-ci-cd.yml"
+  workflow_dispatch:
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ${{ github.repository }}-ai
+
+jobs:
+  ci-test:
+    name: Lint (Ruff) & Test (Pytest + Guardrail Eval)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ai-service
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install lightweight CI dependencies
+        run: |
+          pip install --upgrade pip
+          pip install fastapi uvicorn pydantic python-dotenv requests numpy prometheus-client pytest httpx ruff
+
+      - name: Run Ruff Linter
+        run: ruff check app tests scripts
+
+      - name: Run Pytest (API, Guardrails, Prompt Injection, Semantic Cache)
+        run: pytest -v
+
+  build-and-push:
+    name: Build & Push Docker Image to GHCR
+    needs: ci-test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract Docker metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+          tags: |
+            type=raw,value=latest
+            type=sha,prefix=sha-
+
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./ai-service
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}

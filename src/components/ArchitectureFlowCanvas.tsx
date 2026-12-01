@@ -35,22 +35,22 @@ type CoreNodeData = {
 
 function CoreNode({ data }: NodeProps<Node<CoreNodeData>>) {
   return (
-    <div className="w-52 rounded-2xl border border-cyan-400/50 bg-slate-900/95 p-4 shadow-[0_0_30px_rgba(6,182,212,0.18)]">
-      <div className="flex items-center gap-2.5">
-        <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-cyan-400/30 bg-cyan-500/20 text-cyan-300">
-          <Cpu className="h-5 w-5" />
+    <div className="w-52 rounded-xl border border-[#d99b43]/40 bg-[#19191b] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+      <div className="flex items-center gap-3">
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-[#232325] text-[#d99b43]">
+          <Cpu className="h-4 w-4" strokeWidth={1.5} />
         </div>
         <div>
-          <div className="font-mono text-xs font-bold uppercase tracking-wider text-cyan-300">
+          <div className="font-mono text-xs font-medium text-[#ededed]">
             {data.label}
           </div>
-          <div className="text-[11px] text-slate-400">{data.sublabel}</div>
+          <div className="text-xs text-[#85858b]">{data.sublabel}</div>
         </div>
       </div>
       <Handle
         type="source"
         position={Position.Right}
-        className="!h-2.5 !w-2.5 !border-slate-950 !bg-cyan-400"
+        className="!h-2 !w-2 !border-[#0f0f10] !bg-[#d99b43]"
       />
     </div>
   );
@@ -69,36 +69,35 @@ function PillarNode({ data }: NodeProps<Node<PillarNodeData>>) {
   const styles = ACCENT_STYLES[data.accent];
   return (
     <div
-      className={`w-60 cursor-pointer rounded-xl border bg-slate-900/95 p-3.5 transition-all duration-200 ${
+      className={`w-60 cursor-pointer rounded-xl border bg-[#19191b] p-4 transition-colors duration-150 ${
         data.isActive
-          ? `${styles.border} ring-2 ring-white/15`
-          : "border-slate-700/80 hover:border-slate-500"
+          ? `${styles.border} bg-[#232325]`
+          : "border-white/[0.08] hover:border-white/[0.18]"
       } ${data.dimmed ? "opacity-35" : "opacity-100"}`}
     >
       <Handle
         type="target"
         position={Position.Left}
-        className="!h-2 !w-2 !border-slate-950 !bg-slate-400"
+        className="!h-2 !w-2 !border-[#0f0f10] !bg-[#85858b]"
       />
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2.5">
-          <div
-            className={`flex h-8 w-8 items-center justify-center rounded-lg border ${styles.border} ${styles.bg} ${styles.text}`}
-          >
+          <span className={`h-2 w-2 shrink-0 rounded-full ${styles.dot}`} />
+          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-white/[0.08] bg-[#141415] text-[#a1a1a6]">
             <PillarIcon id={data.pillarId} className="h-4 w-4" />
           </div>
-          <div className="text-xs font-semibold leading-snug text-slate-100">
+          <div className="text-xs font-medium leading-snug text-[#ededed]">
             {data.title}
           </div>
         </div>
-        <span className="rounded-md bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] text-slate-300">
+        <span className="font-mono text-xs tabular-nums text-[#85858b]">
           {data.count}
         </span>
       </div>
       <Handle
         type="source"
         position={Position.Right}
-        className="!h-2 !w-2 !border-slate-950 !bg-slate-400"
+        className="!h-2 !w-2 !border-[#0f0f10] !bg-[#85858b]"
       />
     </div>
   );
@@ -117,33 +116,36 @@ function ProjectNode({ data }: NodeProps<Node<ProjectNodeData>>) {
 
   return (
     <div
-      className={`w-64 cursor-pointer rounded-xl border bg-slate-950/95 p-3.5 transition-all duration-200 hover:-translate-y-0.5 ${
+      className={`w-64 cursor-pointer rounded-xl border bg-[#141415] p-4 transition-colors duration-150 ${
         data.isSelected
-          ? `${styles.border} shadow-lg ring-2 ring-cyan-400/30`
-          : "border-slate-800 hover:border-slate-600"
+          ? `${styles.border} bg-[#19191b]`
+          : "border-white/[0.08] hover:border-white/[0.18]"
       } ${data.dimmed ? "opacity-30" : "opacity-100"}`}
     >
       <Handle
         type="target"
         position={Position.Left}
-        className="!h-2 !w-2 !border-slate-950 !bg-slate-500"
+        className="!h-2 !w-2 !border-[#0f0f10] !bg-[#85858b]"
       />
       <div className="flex items-start justify-between gap-2">
-        <h4 className="text-xs font-semibold leading-snug text-slate-100">
+        <h4 className="text-xs font-medium leading-snug text-[#ededed]">
           {data.project.title}
         </h4>
-        <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-slate-500" />
+        <ArrowUpRight
+          className="h-4 w-4 shrink-0 text-[#85858b]"
+          strokeWidth={1.5}
+        />
       </div>
       {primaryMetric && (
-        <div className="mt-2 inline-flex items-center whitespace-nowrap rounded border border-slate-700 bg-slate-900 px-1.5 py-0.5 font-mono text-[10px] font-medium text-slate-300">
+        <div className="mt-2 font-mono text-xs tabular-nums text-[#d99b43]">
           {primaryMetric.value}
         </div>
       )}
-      <div className="mt-2 flex flex-wrap gap-1">
+      <div className="mt-2 flex flex-wrap gap-1.5">
         {data.project.stack.slice(0, 3).map((tech) => (
           <span
             key={tech}
-            className="rounded bg-slate-900 px-1.5 py-0.5 font-mono text-[10px] text-slate-400"
+            className="rounded border border-white/[0.06] bg-[#19191b] px-1.5 py-0.5 font-mono text-[11px] text-[#85858b]"
           >
             {tech}
           </span>
@@ -181,7 +183,7 @@ export function ArchitectureFlowCanvas({
         type: "coreNode",
         position: { x: 20, y: 270 },
         data: {
-          label: "HAYDAR.SYS",
+          label: "haydar.sys",
           sublabel: UI_COPY.mapSection.coreSublabel[lang],
         },
         draggable: false,
@@ -220,11 +222,11 @@ export function ArchitectureFlowCanvas({
         id: `edge-core-${pillar.id}`,
         source: "core",
         target: `pillar-${pillar.id}`,
-        animated: activePillar === "all" || activePillar === pillar.id,
+        animated: activePillar === pillar.id,
         style: {
           stroke: ACCENT_STYLES[pillar.accent].edge,
-          strokeWidth: isDimmed ? 1 : 2,
-          opacity: isDimmed ? 0.2 : 0.75,
+          strokeWidth: isDimmed ? 1 : 1.75,
+          opacity: isDimmed ? 0.18 : 0.75,
         },
       });
     });
@@ -264,8 +266,8 @@ export function ArchitectureFlowCanvas({
         animated: selectedProjectId === project.id,
         style: {
           stroke: ACCENT_STYLES[accent].edge,
-          strokeWidth: selectedProjectId === project.id ? 2.5 : 1.5,
-          opacity: isDimmed ? 0.15 : 0.65,
+          strokeWidth: selectedProjectId === project.id ? 2 : 1.25,
+          opacity: isDimmed ? 0.14 : 0.6,
         },
       });
     });
@@ -301,9 +303,9 @@ export function ArchitectureFlowCanvas({
     >
       <Background
         variant={BackgroundVariant.Dots}
-        gap={22}
+        gap={24}
         size={1}
-        color="#1e293b"
+        color="#2a2a2e"
       />
       <Controls showInteractive={false} />
     </ReactFlow>

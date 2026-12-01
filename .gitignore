@@ -32,6 +32,8 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+!ai-service/.env.example
 
 # vercel
 .vercel
@@ -39,3 +41,16 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# ai-service (Python / ChromaDB / Terraform)
+ai-service/venv/
+ai-service/.venv/
+ai-service/**/__pycache__/
+ai-service/.pytest_cache/
+ai-service/.ruff_cache/
+ai-service/chroma_db/
+ai-service/logs/
+ai-service/*.sqlite3
+ai-service/infra/.terraform/
+ai-service/infra/*.tfstate*
+ai-service/infra/*.tfvars

@@ -1,0 +1,110 @@
+name: ask-haydar-ai
+
+x-logging: &default-logging
+  driver: "json-file"
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  api:
+    container_name: ask-haydar-api
+    build: .
+    # In Proxmox CD, switch to prebuilt GHCR image:
+    # image: ghcr.io/haydar13d/ask-haydar-ai:latest
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      - OMP_NUM_THREADS=1
+      - MKL_NUM_THREADS=1
+      - OPENBLAS_NUM_THREADS=1
+    volumes:
+      - ./docs:/app/docs:ro
+      - chroma_data:/app/chroma_db
+      - hf_cache:/root/.cache/huggingface
+      - ./logs:/app/logs
+    deploy:
+      resources:
+        limits:
+          memory: 1536M
+    logging: *default-logging
+    networks:
+      - ai-net
+
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    container_name: ask-haydar-prometheus
+    restart: unless-stopped
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prom_data:/prometheus
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+    logging: *default-logging
+    networks:
+      - ai-net
+
+  grafana:
+    image: grafana/grafana:11.2.0
+    container_name: ask-haydar-grafana
+    restart: unless-stopped
+    ports:
+      - "3001:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    volumes:
+      - ./monitoring/grafana/provisioning/datasources:/etc/grafana/provisioning/datasources:ro
+      - ./monitoring/grafana/provisioning/dashboards:/etc/grafana/provisioning/dashboards:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana_data:/var/lib/grafana
+    depends_on:
+      - prometheus
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+    logging: *default-logging
+    networks:
+      - ai-net
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: ask-haydar-tunnel
+    profiles: ["prod"]
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run --token ${CLOUDFLARE_TUNNEL_TOKEN}
+    depends_on:
+      - api
+    logging: *default-logging
+    networks:
+      - ai-net
+
+  watchtower:
+    image: containrrr/watchtower:latest
+    container_name: ask-haydar-watchtower
+    profiles: ["prod"]
+    restart: unless-stopped
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    command: --interval 300 --cleanup ask-haydar-api
+    logging: *default-logging
+    networks:
+      - ai-net
+
+volumes:
+  chroma_data:
+  hf_cache:
+  prom_data:
+  grafana_data:
+
+networks:
+  ai-net:
+    driver: bridge

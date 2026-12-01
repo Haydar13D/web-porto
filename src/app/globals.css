@@ -1,8 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --background: #06080d;
-  --foreground: #f1f5f9;
+  --background: #141415;
+  --foreground: #ededed;
+  --surface-deep: #0f0f10;
+  --surface-card: #19191b;
+  --surface-raised: #232325;
+  --accent: #d99b43;
 }
 
 @theme inline {
@@ -24,25 +28,25 @@ body {
   overflow-x: hidden;
 }
 
-/* React Flow dark engineering theme overrides */
+/* React Flow graphite theme overrides */
 .react-flow__controls {
-  background: rgba(15, 23, 42, 0.85) !important;
-  border: 1px solid rgba(51, 65, 85, 0.7) !important;
-  border-radius: 10px !important;
+  background: #19191b !important;
+  border: 1px solid rgba(237, 237, 237, 0.08) !important;
+  border-radius: 8px !important;
   overflow: hidden;
-  backdrop-filter: blur(8px);
+  box-shadow: none !important;
 }
 
 .react-flow__controls-button {
   background: transparent !important;
-  border-bottom: 1px solid rgba(51, 65, 85, 0.5) !important;
-  fill: #cbd5e1 !important;
-  color: #cbd5e1 !important;
+  border-bottom: 1px solid rgba(237, 237, 237, 0.08) !important;
+  fill: #a1a1a6 !important;
+  color: #a1a1a6 !important;
 }
 
 .react-flow__controls-button:hover {
-  background: rgba(30, 41, 59, 0.9) !important;
-  fill: #22d3ee !important;
+  background: #232325 !important;
+  fill: #d99b43 !important;
 }
 
 .react-flow__attribution {

@@ -2,6 +2,7 @@
 
 import React from "react";
 import { Lang, SKILL_GROUPS, UI_COPY } from "@/data/portfolio";
+import { MotionReveal } from "@/components/MotionReveal";
 
 interface SkillsSectionProps {
   lang: Lang;
@@ -11,30 +12,36 @@ export function SkillsSection({ lang }: SkillsSectionProps) {
   return (
     <section
       id="skills"
-      className="border-b border-slate-800/70 py-16 sm:py-20"
+      className="border-b border-white/[0.08] py-20 sm:py-24"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <p className="font-mono text-xs uppercase tracking-widest text-cyan-400">
-          {UI_COPY.skillsSection.eyebrow[lang]}
+      <MotionReveal className="mx-auto max-w-6xl px-6">
+        <p className="font-mono text-xs tabular-nums text-[#85858b]">
+          03 · {UI_COPY.skillsSection.eyebrow[lang]}
         </p>
-        <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-50 sm:text-3xl">
+        <h2 className="mt-2 text-2xl font-medium tracking-[-0.02em] text-[#ededed] sm:text-3xl">
           {UI_COPY.skillsSection.title[lang]}
         </h2>
 
-        <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
-          {SKILL_GROUPS.map((group) => (
+        {/* Specification-sheet matrix */}
+        <div className="mt-8 overflow-hidden rounded-2xl border border-white/[0.08] bg-[#19191b] divide-y divide-white/[0.08]">
+          {SKILL_GROUPS.map((group, idx) => (
             <div
               key={group.id}
-              className="rounded-2xl border border-slate-800 bg-slate-900/40 p-6"
+              className="grid grid-cols-1 gap-4 p-6 md:grid-cols-12 md:items-start"
             >
-              <h3 className="font-mono text-xs uppercase tracking-wider text-slate-300">
-                {group.title[lang]}
-              </h3>
-              <div className="mt-4 flex flex-wrap gap-2">
+              <div className="md:col-span-4">
+                <span className="font-mono text-xs tabular-nums text-[#85858b]">
+                  0{idx + 1}
+                </span>
+                <h3 className="mt-1 text-sm font-medium text-[#ededed]">
+                  {group.title[lang]}
+                </h3>
+              </div>
+              <div className="flex flex-wrap gap-2 md:col-span-8">
                 {group.items.map((item) => (
                   <span
                     key={item}
-                    className="rounded-lg border border-slate-800 bg-slate-950 px-2.5 py-1.5 font-mono text-xs text-slate-300"
+                    className="rounded-md border border-white/[0.08] bg-[#141415] px-2.5 py-1 font-mono text-xs text-[#a1a1a6]"
                   >
                     {item}
                   </span>
@@ -43,7 +50,7 @@ export function SkillsSection({ lang }: SkillsSectionProps) {
             </div>
           ))}
         </div>
-      </div>
+      </MotionReveal>
     </section>
   );
 }

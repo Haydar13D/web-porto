@@ -8,6 +8,7 @@ import { ArchitectureMap } from "@/components/ArchitectureMap";
 import { ExperienceSection } from "@/components/ExperienceSection";
 import { SkillsSection } from "@/components/SkillsSection";
 import { ContactFooter } from "@/components/ContactFooter";
+import { AskHaydarWidget } from "@/components/AskHaydarWidget";
 
 const LANG_STORAGE_KEY = "portfolio-lang";
 const LANG_EVENT = "portfolio-lang-change";
@@ -55,7 +56,7 @@ export default function Home() {
   }, [lang]);
 
   return (
-    <div className="min-h-screen bg-[#06080d] text-slate-100">
+    <div className="min-h-screen bg-[#141415] text-[#ededed]">
       <Navbar lang={lang} setLang={setLang} />
       <main>
         <Hero lang={lang} />
@@ -64,6 +65,7 @@ export default function Home() {
         <SkillsSection lang={lang} />
       </main>
       <ContactFooter lang={lang} />
+      <AskHaydarWidget lang={lang} />
     </div>
   );
 }

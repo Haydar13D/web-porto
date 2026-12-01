@@ -1,89 +1,173 @@
 "use client";
 
-import React from "react";
-import { ArrowDownRight, Cpu, FileDown, Mail, MapPin } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import Image from "next/image";
+import { motion } from "framer-motion";
+import { ArrowDownRight, FileDown } from "lucide-react";
 import { Lang, PROFILE, UI_COPY } from "@/data/portfolio";
+import { InteractiveIdCard } from "@/components/InteractiveIdCard";
 
 interface HeroProps {
   lang: Lang;
 }
 
+const API_BASE = (
+  process.env.NEXT_PUBLIC_CHATBOT_API_URL || "http://localhost:8000"
+).replace(/\/$/, "");
+
+const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
 export function Hero({ lang }: HeroProps) {
+  const [ragStatus, setRagStatus] = useState<"checking" | "online" | "offline">(
+    "checking"
+  );
+  const [pingMs, setPingMs] = useState<number | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    const checkHealth = async () => {
+      const start = performance.now();
+      try {
+        const res = await fetch(`${API_BASE}/health`, { cache: "no-store" });
+        const elapsed = Math.round(performance.now() - start);
+        if (!active) return;
+        if (res.ok) {
+          setRagStatus("online");
+          setPingMs(elapsed);
+        } else {
+          setRagStatus("offline");
+        }
+      } catch {
+        if (active) setRagStatus("offline");
+      }
+    };
+    void checkHealth();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const openChatWidget = () => {
+    window.dispatchEvent(new Event("open-ask-haydar-ai"));
+  };
+
   return (
-    <section className="relative overflow-hidden border-b border-slate-800/70">
-      {/* Subtle engineering grid background */}
+    <section className="relative overflow-hidden border-b border-white/[0.08]">
+      {/* Editorial Hero Scene — right-weighted, blended softly into #141415 */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(6,182,212,0.12),transparent_45%),radial-gradient(circle_at_bottom_left,rgba(16,185,129,0.08),transparent_40%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(148,163,184,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(148,163,184,0.04)_1px,transparent_1px)] bg-[size:48px_48px]"
-      />
+        className="pointer-events-none absolute inset-0 select-none"
+      >
+        <Image
+          src="/hero-scene.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-right opacity-45"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#141415] via-[#141415]/85 to-[#141415]/30" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#141415] via-transparent to-[#141415]/60" />
+      </div>
 
-      <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
-        <div className="flex flex-wrap items-center gap-3">
-          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-xs text-emerald-300">
-            <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-            {PROFILE.availability[lang]}
-          </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-800 bg-slate-900/70 px-3 py-1 font-mono text-xs text-slate-400">
-            <MapPin className="h-3.5 w-3.5 text-slate-500" />
-            {PROFILE.location}
-          </span>
-        </div>
-
-        <div className="mt-6 max-w-3xl">
-          <p className="font-mono text-sm text-cyan-400">{PROFILE.name}</p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-50 sm:text-5xl sm:leading-[1.12]">
-            {PROFILE.role[lang]}
-          </h1>
-          <p className="mt-5 text-base leading-relaxed text-slate-300 sm:text-lg">
-            {PROFILE.tagline[lang]}
-          </p>
-        </div>
-
-        <div className="mt-8 flex flex-wrap items-center gap-3">
-          <a
-            href="#system-map"
-            className="inline-flex items-center gap-2 rounded-xl bg-cyan-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-cyan-400"
-          >
-            <Cpu className="h-4 w-4" />
-            {UI_COPY.hero.ctaMap[lang]}
-            <ArrowDownRight className="h-4 w-4" />
-          </a>
-          <a
-            href="#contact"
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/80 px-5 py-3 text-sm font-medium text-slate-200 transition hover:border-slate-500 hover:bg-slate-800"
-          >
-            <Mail className="h-4 w-4 text-slate-400" />
-            {UI_COPY.hero.ctaContact[lang]}
-          </a>
-          <a
-            href={PROFILE.cvUrls[lang]}
-            download={`Haydar-Aulia-Rahman-CV-${lang.toUpperCase()}.pdf`}
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/50 px-5 py-3 text-sm font-medium text-slate-300 transition hover:border-cyan-500/50 hover:text-cyan-300"
-          >
-            <FileDown className="h-4 w-4 text-slate-400" />
-            {UI_COPY.hero.ctaCv[lang]}
-          </a>
-        </div>
-
-        {/* Impact metrics strip */}
-        <div className="mt-12 grid grid-cols-1 gap-3 sm:grid-cols-3">
-          {PROFILE.heroStats.map((stat) => (
-            <div
-              key={stat.value}
-              className="rounded-xl border border-slate-800/90 bg-slate-900/50 px-5 py-4 backdrop-blur-sm"
+      <div className="relative mx-auto max-w-6xl px-6 pb-20 pt-14 sm:pb-24 sm:pt-24">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
+          {/* Left Column — Typography & Actions */}
+          <div className="lg:col-span-7">
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.38, ease: EASE_OUT }}
+              className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs text-[#85858b]"
             >
-              <div className="font-mono text-xl font-bold text-slate-50 sm:text-2xl">
-                {stat.value}
-              </div>
-              <div className="mt-1 text-xs text-slate-400">
-                {stat.label[lang]}
-              </div>
-            </div>
-          ))}
+              <span className="inline-flex items-center gap-2 text-[#a1a1a6]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#4cc38a]" />
+                {PROFILE.availability[lang]}
+              </span>
+              <span aria-hidden="true">/</span>
+              <span>{PROFILE.location}</span>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.44, delay: 0.06, ease: EASE_OUT }}
+              className="mt-8"
+            >
+              <p className="font-mono text-sm text-[#d99b43]">{PROFILE.name}</p>
+              <h1 className="mt-3 text-4xl font-medium tracking-[-0.025em] text-[#ededed] sm:text-6xl sm:leading-[1.06]">
+                {PROFILE.role[lang]}
+              </h1>
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-[#a1a1a6] sm:text-lg">
+                {PROFILE.tagline[lang]}
+              </p>
+            </motion.div>
+
+            {/* One primary and one secondary action */}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.44, delay: 0.12, ease: EASE_OUT }}
+              className="mt-9 flex flex-wrap items-center gap-3"
+            >
+              <a
+                href="#system-map"
+                className="inline-flex h-11 items-center gap-2 rounded-lg bg-[#ededed] px-5 text-sm font-medium text-[#0f0f10] transition-colors duration-150 hover:bg-white"
+              >
+                <span>{UI_COPY.hero.ctaMap[lang]}</span>
+                <ArrowDownRight className="h-4 w-4" strokeWidth={1.5} />
+              </a>
+              <a
+                href={PROFILE.cvUrls[lang]}
+                download={`Haydar-Aulia-Rahman-CV-${lang.toUpperCase()}.pdf`}
+                className="inline-flex h-11 items-center gap-2 rounded-lg border border-white/[0.08] bg-[#232325] px-5 text-sm font-medium text-[#ededed] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-colors duration-150 hover:border-white/[0.16] hover:bg-[#2a2a2d]"
+              >
+                <FileDown
+                  className="h-4 w-4 text-[#a1a1a6]"
+                  strokeWidth={1.5}
+                />
+                <span>{UI_COPY.hero.ctaCv[lang]}</span>
+              </a>
+            </motion.div>
+
+            {/* Hairline metric strip with tabular figures */}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.44, delay: 0.18, ease: EASE_OUT }}
+              className="mt-14 grid grid-cols-3 gap-6 border-t border-white/[0.08] pt-6"
+            >
+              {PROFILE.heroStats.map((stat, idx) => (
+                <div key={stat.value}>
+                  <div
+                    className={`font-mono text-xl font-medium tabular-nums sm:text-2xl ${
+                      idx === 0 ? "text-[#d99b43]" : "text-[#ededed]"
+                    }`}
+                  >
+                    {stat.value}
+                  </div>
+                  <div className="mt-1.5 text-xs text-[#85858b]">
+                    {stat.label[lang]}
+                  </div>
+                </div>
+              ))}
+            </motion.div>
+          </div>
+
+          {/* Right Column — Interactive 3D Engineer Access Card */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.14, ease: EASE_OUT }}
+            className="lg:col-span-5"
+          >
+            <InteractiveIdCard
+              lang={lang}
+              ragStatus={ragStatus}
+              pingMs={pingMs}
+              onOpenChat={openChatWidget}
+            />
+          </motion.div>
         </div>
       </div>
     </section>
