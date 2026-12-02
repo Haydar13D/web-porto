@@ -54,3 +54,6 @@ ai-service/*.sqlite3
 ai-service/infra/.terraform/
 ai-service/infra/*.tfstate*
 ai-service/infra/*.tfvars
+
+# unrelated local folder
+aplikasi ayah/
